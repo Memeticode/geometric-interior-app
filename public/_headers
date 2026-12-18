@@ -7,6 +7,11 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
 
+# The link preview image is shown on other sites (link previews, OG checkers),
+# which same-origin CORP blocks, so drop that header for it.
+/preview-link-image.jpg
+  ! Cross-Origin-Resource-Policy
+
 # Library files only change when a dependency is upgraded, but their URLs
 # aren't versioned, so cache for a day rather than forever.
 /vendor/*
